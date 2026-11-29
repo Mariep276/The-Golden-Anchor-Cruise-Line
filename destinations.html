@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore breathtaking cruise destinations with The Golden Anchor Cruise Line.">
+
+    <title>Destinations | The Golden Anchor Cruise Line</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        /* DESTINATIONS PAGE */
+
+        .destinations-banner {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .destinations-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .destinations-intro {
+            padding: 75px 20px;
+            text-align: center;
+            background: #fffaf4;
+        }
+
+        .destinations-intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #800020;
+            margin-bottom: 22px;
+        }
+
+        .destinations-intro p {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .destinations-section {
+            padding: 75px 20px;
+            background: #ffffff;
+        }
+
+        .destinations-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .destinations-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .destinations-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: #800020;
+            margin-bottom: 15px;
+        }
+
+        .destinations-heading p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background: #fffaf4;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
+        }
+
+        .destination-card-image {
+            height: 240px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #800020, #d4af70);
+        }
+
+        .destination-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .destination-card-content {
+            padding: 28px;
+            text-align: center;
+        }
+
+        .destination-card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #800020;
+            margin-bottom: 15px;
+        }
+
+        .destination-card-content p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.96rem;
+        }
+
+        .destination-icon {
+            color: #c49a55;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .destinations-cta {
+            padding: 85px 20px;
+            text-align: center;
+            background: #800020;
+            color: #ffffff;
+        }
+
+        .destinations-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: #d4af70;
+            margin-bottom: 20px;
+        }
+
+        .destinations-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.9;
+            color: #ffffff;
+        }
+
+        .destinations-cta a {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #d4af70;
+            color: #281407;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .destinations-cta a:hover {
+            background: #f0d59d;
+        }
+
+        @media (max-width: 900px) {
+            .destination-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .destinations-intro,
+            .destinations-section {
+                padding: 55px 18px;
+            }
+
+            .destination-card-image {
+                height: 220px;
+            }
+        }
+        /* LARGE CRUISE SHIP POSTER */
+
+.destination-ship-poster {
+    width: 100%;
+    padding: 60px 20px;
+    background-color: #fffaf4;
+    text-align: center;
+}
+
+.destination-ship-poster img {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line Logo"
+                     class="site-logo">
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About Us</a></li>
+
+                    <li>
+                        <a href="destinations.html"
+                           class="active"
+                           aria-current="page">
+                            Destinations
+                        </a>
+                    </li>
+
+                    <li><a href="experience.html">Onboard Experience</a></li>
+
+                    <li><a href="dining.html">Dining</a></li>
+
+                    <li><a href="entertainment.html">Entertainment</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a href="contact.html#booking" class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- DESTINATIONS BANNER -->
+
+        <section class="destinations-banner"
+                 aria-label="Discover the World with The Golden Anchor">
+
+            <img src="images/anchor-destination-banner.png"
+                 alt="The Golden Anchor luxury red cruise ship docked at a tropical pier">
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="destinations-intro">
+
+            <h1>Explore Extraordinary Destinations</h1>
+
+            <p>
+                At The Golden Anchor Cruise Line, every voyage
+                is an invitation to discover something remarkable.
+                From sun-kissed Caribbean beaches to the historic
+                treasures of Europe and the breathtaking landscapes
+                of Alaska, we bring the world's most beautiful
+                destinations within your reach.
+            </p>
+
+        </section>
+
+
+        <!-- DESTINATIONS -->
+
+        <section class="destinations-section">
+
+            <div class="destinations-container">
+
+                <div class="destinations-heading">
+
+                    <h2>Where Will Your Journey Take You?</h2>
+
+                    <p>
+                        Discover unforgettable places, rich cultures,
+                        and extraordinary experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="destination-grid">
+
+                    <!-- CARIBBEAN -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                            </div>
+
+                            <h3>The Caribbean</h3>
+
+                            <p>
+                                Escape to turquoise waters, pristine
+                                beaches, tropical islands, and vibrant
+                                cultures. Experience the warmth and
+                                beauty of the Caribbean.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- MEDITERRANEAN -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+
+                            <h3>The Mediterranean</h3>
+
+                            <p>
+                                Explore charming coastal villages,
+                                historic cities, magnificent architecture,
+                                and unforgettable Mediterranean cuisine.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ALASKA -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-mountain-sun"></i>
+                            </div>
+
+                            <h3>Alaska</h3>
+
+                            <p>
+                                Witness majestic glaciers, towering
+                                mountains, breathtaking wilderness,
+                                and extraordinary wildlife along
+                                Alaska's spectacular coastline.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- BAHAMAS -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-water"></i>
+                            </div>
+
+                            <h3>The Bahamas</h3>
+
+                            <p>
+                                Discover crystal-clear waters,
+                                beautiful white-sand beaches,
+                                colorful marine life, and the
+                                relaxed elegance of island living.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NORTHERN EUROPE -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-ship"></i>
+                            </div>
+
+                            <h3>Northern Europe</h3>
+
+                            <p>
+                                Sail through dramatic fjords,
+                                discover historic ports, and admire
+                                the spectacular natural beauty
+                                of Northern Europe.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOUTH PACIFIC -->
+
+                    <article class="destination-card">
+
+                        <div class="destination-card-content">
+
+                            <div class="destination-icon">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+
+                            <h3>The South Pacific</h3>
+
+                            <p>
+                                Experience breathtaking lagoons,
+                                lush tropical landscapes, enchanting
+                                islands, and the peaceful beauty
+                                of the South Pacific.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+<!-- THE GOLDEN ANCHOR CRUISE SHIP POSTER -->
+
+<section class="destination-ship-poster">
+
+    <img src="images/the-golden-anchor.png"
+         alt="The Golden Anchor luxury red cruise ship docked at a beautiful tropical pier">
+
+</section>
+
+        <!-- CALL TO ACTION -->
+
+        <section class="destinations-cta">
+
+            <h2>Your Next Adventure Awaits</h2>
+
+            <p>
+                Whether you dream of tropical paradise,
+                cultural discovery, or breathtaking natural
+                wonders, The Golden Anchor Cruise Line
+                invites you to explore the world in luxury.
+            </p>
+
+            <a href="contact.html#booking">
+                Plan Your Voyage
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>
+                    Sail in Luxury. Create Memories Forever.
+                </p>
+
+                <p>
+                    Experience extraordinary destinations,
+                    exceptional service, and unforgettable
+                    moments at sea.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>

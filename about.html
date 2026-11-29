@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover the story, mission, and exceptional crew behind The Golden Anchor Cruise Line.">
+
+    <title>About Us | The Golden Anchor Cruise Line</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        /* ==========================================
+           ABOUT US PAGE — THE GOLDEN ANCHOR
+        ========================================== */
+
+        .about-banner {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .about-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s ease;
+        }
+
+        .about-banner:hover img {
+            transform: scale(1.025);
+        }
+
+        .about-intro {
+            padding: 85px 20px;
+            background: #fffaf4;
+            text-align: center;
+        }
+
+        .about-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-intro h1,
+        .about-section h2,
+        .about-crew h2,
+        .about-values h2,
+        .about-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: #800020;
+            margin-bottom: 25px;
+        }
+
+        .about-intro h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+        }
+
+        .about-intro p {
+            max-width: 900px;
+            margin: 0 auto;
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .about-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .about-section h2 {
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+        }
+
+        .about-section p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-story-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 45px;
+        }
+
+        .about-story-card {
+            background: #fffaf4;
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 4px solid #d4af70;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .about-story-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-story-card i {
+            font-size: 2rem;
+            color: #c49a55;
+            margin-bottom: 20px;
+        }
+
+        .about-story-card h2 {
+            font-size: 2rem;
+        }
+
+        .about-crew {
+            padding: 85px 20px;
+            background: #fffaf4;
+            text-align: center;
+        }
+
+        .about-crew h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .about-crew > .about-container > p {
+            max-width: 850px;
+            margin: 0 auto 40px;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .about-crew-image {
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .about-crew-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s ease;
+        }
+
+        .about-crew-image:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-crew-image:hover img {
+            transform: scale(1.035);
+        }
+
+        .about-crew-caption {
+            max-width: 800px;
+            margin: 25px auto 0;
+            color: #555;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .about-values {
+            padding: 85px 20px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .about-values h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .about-values-intro {
+            max-width: 800px;
+            margin: 0 auto 45px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .about-value-card {
+            padding: 40px 28px;
+            background: #fffaf4;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .about-value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-value-card i {
+            font-size: 2rem;
+            color: #c49a55;
+            margin-bottom: 22px;
+        }
+
+        .about-value-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #800020;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .about-value-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-cta {
+            padding: 85px 20px;
+            text-align: center;
+            background: #800020;
+            color: #ffffff;
+        }
+
+        .about-cta h2 {
+            color: #d4af70;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .about-cta p {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            line-height: 1.9;
+            color: #ffffff;
+        }
+
+        .about-cta a {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #d4af70;
+            color: #281407;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .about-cta a:hover {
+            background: #f0d59d;
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 900px) {
+            .about-story-grid,
+            .about-values-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-story-grid,
+            .about-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-intro,
+            .about-section,
+            .about-crew,
+            .about-values,
+            .about-cta {
+                padding: 55px 18px;
+            }
+
+            .about-story-card {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-banner img,
+            .about-crew-image,
+            .about-crew-image img,
+            .about-story-card,
+            .about-value-card {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line Logo"
+                     class="site-logo">
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li>
+                        <a href="about.html"
+                           class="active"
+                           aria-current="page">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li><a href="destinations.html">Destinations</a></li>
+
+                    <li><a href="experience.html">Onboard Experience</a></li>
+
+                    <li><a href="dining.html">Dining</a></li>
+
+                    <li><a href="entertainment.html">Entertainment</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a href="contact.html#booking" class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ABOUT US BANNER -->
+
+        <section class="about-banner"
+                 aria-label="About The Golden Anchor Cruise Line">
+
+            <img src="images/anchor-about-us-banner.png"
+                 alt="Luxury fitness center aboard The Golden Anchor Cruise Line">
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="about-intro">
+
+            <div class="about-container">
+
+                <h1>Welcome to The Golden Anchor Cruise Line</h1>
+
+                <p>
+                    At The Golden Anchor Cruise Line, we believe
+                    that travel should be more than a journey.
+                    It should be an unforgettable experience filled
+                    with discovery, comfort, elegance, and exceptional
+                    hospitality. Every voyage is thoughtfully designed
+                    to bring people together while exploring the
+                    world's most extraordinary destinations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR STORY AND MISSION -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-story-grid">
+
+                    <article class="about-story-card">
+
+                        <i class="fa-solid fa-anchor" aria-hidden="true"></i>
+
+                        <h2>Our Story</h2>
+
+                        <p>
+                            The Golden Anchor Cruise Line was created
+                            from a passion for travel, discovery, and
+                            refined hospitality. Our vision is to offer
+                            a world of luxury at sea, where beautiful
+                            destinations meet outstanding service.
+                        </p>
+
+                        <p>
+                            From welcoming interiors to memorable
+                            onboard experiences, every detail reflects
+                            our dedication to making each voyage special.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-story-card">
+
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+
+                        <h2>Our Mission</h2>
+
+                        <p>
+                            Our mission is to provide exceptional
+                            cruise experiences that combine luxury,
+                            relaxation, adventure, and personalized
+                            attention.
+                        </p>
+
+                        <p>
+                            We strive to create a welcoming environment
+                            where every guest feels valued, comfortable,
+                            and inspired to discover the world.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEET OUR CREW -->
+
+        <section class="about-crew">
+
+            <div class="about-container">
+
+                <h2>Meet the People Behind the Journey</h2>
+
+                <p>
+                    Behind every unforgettable voyage is a dedicated
+                    team of professionals. From our experienced captain
+                    and officers to our hospitality, culinary, and
+                    guest-service teams, every crew member plays an
+                    important role in creating an extraordinary
+                    experience at sea.
+                </p>
+
+                <div class="about-crew-image">
+
+                    <img src="images/anchor-crews.png"
+                         alt="The Golden Anchor Cruise Line captain and crew standing proudly in front of their luxury cruise ship"
+                         loading="lazy">
+
+                </div>
+
+                <p class="about-crew-caption">
+                    United by passion, guided by excellence,
+                    and committed to making every journey memorable.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR VALUES -->
+
+        <section class="about-values">
+
+            <div class="about-container">
+
+                <h2>Our Commitment to Excellence</h2>
+
+                <p class="about-values-intro">
+                    Our values guide every experience we create,
+                    from the moment guests step aboard until
+                    their final farewell.
+                </p>
+
+                <div class="about-values-grid">
+
+                    <article class="about-value-card">
+
+                        <i class="fa-solid fa-gem" aria-hidden="true"></i>
+
+                        <h3>Luxury & Comfort</h3>
+
+                        <p>
+                            Elegant surroundings, thoughtful amenities,
+                            and beautiful accommodations designed
+                            for exceptional comfort.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-value-card">
+
+                        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+
+                        <h3>Exceptional Hospitality</h3>
+
+                        <p>
+                            Warm, attentive service and meaningful
+                            personal touches that make every guest
+                            feel welcome.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-value-card">
+
+                        <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+
+                        <h3>Discovery & Adventure</h3>
+
+                        <p>
+                            Inspiring destinations and unforgettable
+                            experiences that celebrate the beauty
+                            and diversity of our world.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="about-cta">
+
+            <div class="about-container">
+
+                <h2>Begin Your Journey With Us</h2>
+
+                <p>
+                    Discover the elegance of luxury cruising,
+                    explore extraordinary destinations, and
+                    create memories that will last a lifetime.
+                </p>
+
+                <a href="destinations.html">
+                    Explore Our Destinations
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>Sail in Luxury. Create Memories Forever.</p>
+
+                <p>
+                    Experience extraordinary destinations,
+                    exceptional service, and unforgettable
+                    moments at sea.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>

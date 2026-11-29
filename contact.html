@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Contact The Golden Anchor Cruise Line for cruise inquiries, reservations, and guest assistance.">
+
+    <title>Contact Us | The Golden Anchor Cruise Line</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        /* ==========================================
+           CONTACT PAGE — THE GOLDEN ANCHOR
+        ========================================== */
+
+        .contact-banner {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .contact-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s ease;
+        }
+
+        .contact-banner:hover img {
+            transform: scale(1.025);
+        }
+
+        .contact-intro {
+            padding: 80px 20px;
+            text-align: center;
+            background: #fffaf4;
+        }
+
+        .contact-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-intro h1,
+        .contact-details h2,
+        .contact-form-section h2,
+        .booking-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #800020;
+            margin-bottom: 20px;
+        }
+
+        .contact-intro h1 {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+        }
+
+        .contact-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .contact-details {
+            padding: 75px 20px;
+            background: #ffffff;
+        }
+
+        .contact-details h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 45px;
+        }
+
+        .contact-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .contact-detail-card {
+            padding: 40px 25px;
+            background: #fffaf4;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .contact-detail-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .contact-detail-card i {
+            color: #c49a55;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #800020;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .contact-form-section {
+            padding: 80px 20px;
+            background: #fffaf4;
+        }
+
+        .contact-form-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .contact-form-section > .contact-container > p {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .contact-form-group {
+            margin-bottom: 22px;
+        }
+
+        .contact-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #800020;
+            margin-bottom: 10px;
+        }
+
+        .contact-form-group input,
+        .contact-form-group select,
+        .contact-form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d6c7b7;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            background: #ffffff;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        .contact-form-group input:focus,
+        .contact-form-group select:focus,
+        .contact-form-group textarea:focus {
+            outline: 2px solid #d4af70;
+            outline-offset: 2px;
+            border-color: #800020;
+        }
+
+        .contact-form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #800020;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-submit:hover {
+            background: #a5143b;
+            transform: translateY(-3px);
+        }
+
+        .contact-form-note {
+            margin-top: 18px;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        .booking-section {
+            padding: 85px 20px;
+            background: #800020;
+            text-align: center;
+        }
+
+        .booking-section h2 {
+            color: #d4af70;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .booking-section p {
+            color: #ffffff;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            line-height: 1.9;
+        }
+
+        .booking-section a {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #d4af70;
+            color: #281407;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .booking-section a:hover {
+            background: #f0d59d;
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 900px) {
+            .contact-details-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-details-grid,
+            .contact-form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-intro,
+            .contact-details,
+            .contact-form-section,
+            .booking-section {
+                padding: 55px 18px;
+            }
+
+            .contact-form {
+                padding: 25px 20px;
+            }
+
+            .contact-details h2,
+            .contact-form-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-banner img,
+            .contact-detail-card,
+            .contact-submit,
+            .booking-section a {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line Logo"
+                     class="site-logo">
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="active"
+                           aria-current="page">
+                            Contact
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#booking" class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- CONTACT BANNER -->
+
+        <section class="contact-banner"
+                 aria-label="Contact The Golden Anchor Cruise Line">
+
+            <img src="images/contact-us-banner.png"
+                 alt="Luxury guest-services reception aboard The Golden Anchor Cruise Line">
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="contact-intro">
+
+            <div class="contact-container">
+
+                <h1>We Would Love to Hear From You</h1>
+
+                <p>
+                    Whether you're planning your next luxury cruise,
+                    exploring our destinations, or looking for more
+                    information about life aboard The Golden Anchor,
+                    our guest-services team is here to assist you.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT INFORMATION -->
+
+        <section class="contact-details">
+
+            <div class="contact-container">
+
+                <h2>Get in Touch</h2>
+
+                <div class="contact-details-grid">
+
+                    <article class="contact-detail-card">
+
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+
+                        <h3>Email Inquiries</h3>
+
+                        <p>
+                            Have a question about our cruises?
+                            Send us a message using the form below.
+                        </p>
+
+                    </article>
+
+                    <article class="contact-detail-card">
+
+                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+
+                        <h3>Guest Assistance</h3>
+
+                        <p>
+                            Our guest-services team is dedicated
+                            to helping you plan an exceptional
+                            experience at sea.
+                        </p>
+
+                    </article>
+
+                    <article class="contact-detail-card">
+
+                        <i class="fa-solid fa-ship" aria-hidden="true"></i>
+
+                        <h3>Cruise Reservations</h3>
+
+                        <p>
+                            Discover destinations, explore
+                            onboard experiences, and send
+                            us your booking inquiry.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT FORM / BOOKING INQUIRY -->
+
+        <section class="contact-form-section" id="booking">
+
+            <div class="contact-container">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Tell us a little about your travel plans
+                    or questions. We look forward to helping
+                    you begin your Golden Anchor journey.
+                </p>
+
+                <form class="contact-form" id="cruiseContactForm">
+
+                    <div class="contact-form-row">
+
+                        <div class="contact-form-group">
+
+                            <label for="guestName">Full Name</label>
+
+                            <input type="text"
+                                   id="guestName"
+                                   name="guestName"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   required>
+
+                        </div>
+
+                        <div class="contact-form-group">
+
+                            <label for="guestEmail">Email Address</label>
+
+                            <input type="email"
+                                   id="guestEmail"
+                                   name="guestEmail"
+                                   placeholder="Enter your email address"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-form-row">
+
+                        <div class="contact-form-group">
+
+                            <label for="guestPhone">Phone Number</label>
+
+                            <input type="tel"
+                                   id="guestPhone"
+                                   name="guestPhone"
+                                   placeholder="Optional"
+                                   autocomplete="tel">
+
+                        </div>
+
+                        <div class="contact-form-group">
+
+                            <label for="inquiryType">Inquiry Type</label>
+
+                            <select id="inquiryType"
+                                    name="inquiryType"
+                                    required>
+
+                                <option value="">Select an inquiry</option>
+                                <option value="general">General Question</option>
+                                <option value="booking">Cruise Booking</option>
+                                <option value="destinations">Destinations</option>
+                                <option value="onboard">Onboard Experience</option>
+                                <option value="other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-form-group">
+
+                        <label for="preferredDestination">
+                            Preferred Destination
+                        </label>
+
+                        <select id="preferredDestination"
+                                name="preferredDestination">
+
+                            <option value="">Select a destination (optional)</option>
+                            <option value="caribbean">The Caribbean</option>
+                            <option value="mediterranean">The Mediterranean</option>
+                            <option value="alaska">Alaska</option>
+                            <option value="bahamas">The Bahamas</option>
+                            <option value="northern-europe">Northern Europe</option>
+                            <option value="south-pacific">The South Pacific</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="contact-form-group">
+
+                        <label for="guestMessage">Your Message</label>
+
+                        <textarea id="guestMessage"
+                                  name="guestMessage"
+                                  placeholder="How can we assist you?"
+                                  required></textarea>
+
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        Send Message
+                    </button>
+
+                    <p class="contact-form-note">
+                        This is a demonstration contact form.
+                        Messages are not sent until a form
+                        delivery service is connected.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKING CALL TO ACTION -->
+
+        <section class="booking-section">
+
+            <div class="contact-container">
+
+                <h2>Your Dream Voyage Begins Here</h2>
+
+                <p>
+                    From tropical islands to extraordinary
+                    cultural destinations, your next adventure
+                    awaits aboard The Golden Anchor Cruise Line.
+                </p>
+
+                <a href="destinations.html">
+                    Explore Our Destinations
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>
+                    Sail in Luxury. Create Memories Forever.
+                </p>
+
+                <p>
+                    Experience extraordinary destinations,
+                    exceptional service, and unforgettable
+                    moments at sea.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="app.js"></script>
+
+    <!-- DEMONSTRATION FORM BEHAVIOR -->
+    <script>
+        const cruiseContactForm = document.getElementById("cruiseContactForm");
+
+        cruiseContactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            alert(
+                "Thank you for your interest in The Golden Anchor Cruise Line! " +
+                "This is a demonstration form, so your message has not been sent."
+            );
+        });
+    </script>
+
+</body>
+</html>r

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover exceptional fine dining, gourmet cuisine, and elegant restaurants aboard The Golden Anchor Cruise Line.">
+
+    <title>Dining | The Golden Anchor Cruise Line</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="app.css">
+
+    <!-- Dining Lightbox CSS -->
+    <style>
+        .dining-opening {
+            padding: 15px 20px 25px;
+        }
+
+        .dining-photo {
+            cursor: zoom-in;
+        }
+
+        .dining-feature-image.dining-photo {
+            margin: 0;
+        }
+
+        .dining-photo:focus-visible {
+            outline: 3px solid #D4AF70;
+            outline-offset: 4px;
+        }
+
+        .dining-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(8, 12, 20, 0.96);
+            padding: 65px 75px;
+        }
+
+        .dining-lightbox.open {
+            display: flex;
+        }
+
+        .dining-lightbox-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .dining-lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border: 3px solid #D4AF70;
+            border-radius: 8px;
+        }
+
+        .dining-lightbox-caption {
+            color: #FFFFFF;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .dining-lightbox-close,
+        .dining-lightbox-prev,
+        .dining-lightbox-next {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #750D24;
+            color: #FFFFFF;
+            border: 2px solid #D4AF70;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dining-lightbox-close:hover,
+        .dining-lightbox-prev:hover,
+        .dining-lightbox-next:hover {
+            background: #A61935;
+        }
+
+        .dining-lightbox-close {
+            top: 20px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            font-size: 30px;
+        }
+
+        .dining-lightbox-prev,
+        .dining-lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            font-size: 18px;
+        }
+
+        .dining-lightbox-prev {
+            left: 18px;
+        }
+
+        .dining-lightbox-next {
+            right: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .dining-lightbox {
+                padding: 65px 12px;
+            }
+
+            .dining-lightbox-content img {
+                max-height: 65vh;
+            }
+
+            .dining-lightbox-caption {
+                font-size: 1rem;
+                padding: 0 35px;
+            }
+
+            .dining-lightbox-prev,
+            .dining-lightbox-next {
+                width: 38px;
+                height: 38px;
+            }
+
+            .dining-lightbox-prev {
+                left: 6px;
+            }
+
+            .dining-lightbox-next {
+                right: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line Logo"
+                     class="site-logo">
+
+            </a>
+
+            <!-- HAMBURGER MENU -->
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About Us</a></li>
+
+                    <li><a href="destinations.html">Destinations</a></li>
+
+                    <li><a href="experience.html">Onboard Experience</a></li>
+
+                    <li>
+                        <a href="dining.html"
+                           class="active"
+                           aria-current="page">
+                            Dining
+                        </a>
+                    </li>
+
+                    <li><a href="entertainment.html">Entertainment</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a href="contact.html#booking" class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= DINING BANNER ================= -->
+
+        <section class="dining-banner">
+
+            <img src="images/dining-banner.png"
+                 alt="Dining at Sea aboard The Golden Anchor Cruise Line"
+                 class="dining-banner-image">
+
+        </section>
+
+
+        <!-- ================= OPENING DINING PHOTOGRAPH ================= -->
+
+        <section class="dining-opening">
+        <div class="dining-opening-intro">
+         <h2>Where Every Meal Becomes a Beautiful Memory</h2>
+
+    <p>
+        Experience the art of fine dining at sea, where exquisite
+        cuisine, impeccable service, and breathtaking ocean views
+        come together to create unforgettable moments.
+    </p>
+</div>
+            <div class="container">
+
+                <figure class="dining-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge dining service photograph">
+
+                    <img src="images/anchor-diner-serving.png"
+                         alt="Guests dining while waiters and waitresses serve gourmet meals">
+
+                    <figcaption>
+                        An Unforgettable Dining Experience
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DINING INTRODUCTION ================= -->
+
+        <section class="dining-introduction">
+
+            <div class="container">
+
+                <span class="section-label">
+                    THE GOLDEN ANCHOR CRUISE LINE
+                </span>
+
+                <h1>Exceptional Dining at Sea</h1>
+
+                <p>
+                    At The Golden Anchor Cruise Line, dining is more
+                    than a meal — it is an unforgettable experience.
+                    From exquisite gourmet creations to warm,
+                    personalized service, every moment is designed
+                    to delight your senses.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FINE DINING ================= -->
+
+        <section class="dining-feature">
+
+            <div class="container dining-feature-grid">
+
+                <figure class="dining-feature-image dining-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge fine dining photograph">
+
+                    <img src="images/fine-dining.png"
+                         alt="Elegant fine dining restaurant aboard The Golden Anchor"
+                         loading="lazy">
+
+                    <figcaption hidden>Fine Dining Restaurant</figcaption>
+
+                </figure>
+
+                <div class="dining-feature-content">
+
+                    <span class="section-label">
+                        ELEGANCE &amp; EXCELLENCE
+                    </span>
+
+                    <h2>Fine Dining</h2>
+
+                    <p>
+                        Step into a world of sophistication where
+                        beautifully prepared cuisine meets exceptional
+                        hospitality.
+                    </p>
+
+                    <p>
+                        Enjoy elegant surroundings, attentive service,
+                        and carefully crafted dishes inspired by
+                        international culinary traditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= OUR GOLDEN KITCHEN ================= -->
+
+        <section class="dining-feature dining-alternate">
+
+            <div class="container dining-feature-grid">
+
+                <figure class="dining-feature-image dining-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge Golden Kitchen photograph">
+
+                    <img src="images/the-anchor-kitchen.png"
+                         alt="Professional kitchen aboard The Golden Anchor"
+                         loading="lazy">
+
+                    <figcaption hidden>Our Golden Kitchen</figcaption>
+
+                </figure>
+
+                <div class="dining-feature-content">
+
+                    <span class="section-label">
+                        BEHIND EVERY FLAVOR
+                    </span>
+
+                    <h2>Our Golden Kitchen</h2>
+
+                    <p>
+                        Behind every exceptional dining experience
+                        is a team dedicated to culinary excellence.
+                    </p>
+
+                    <p>
+                        Our professional kitchens combine creativity,
+                        precision, and quality ingredients to prepare
+                        memorable meals for our guests.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CULINARY TEAM ================= -->
+
+        <section class="dining-feature">
+
+            <div class="container dining-feature-grid">
+
+                <figure class="dining-feature-image dining-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge culinary team photograph">
+
+                    <img src="images/anchor-kitchen-staff.png"
+                         alt="The Golden Anchor culinary team preparing gourmet meals"
+                         loading="lazy">
+
+                    <figcaption hidden>Meet Our Culinary Team</figcaption>
+
+                </figure>
+
+                <div class="dining-feature-content">
+
+                    <span class="section-label">
+                        PASSION ON EVERY PLATE
+                    </span>
+
+                    <h2>Meet Our Culinary Team</h2>
+
+                    <p>
+                        Our talented chefs and culinary professionals
+                        bring dedication, artistry, and passion
+                        to every dish.
+                    </p>
+
+                    <p>
+                        From preparation to presentation, our team
+                        works together to create exceptional
+                        dining experiences throughout your voyage.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SKY LOUNGE & BAR ================= -->
+
+        <section class="dining-feature dining-alternate">
+
+            <div class="container dining-feature-grid">
+
+                <figure class="dining-feature-image dining-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge Sky Lounge photograph">
+
+                    <img src="images/anchor-lounge-bar.png"
+                         alt="Luxurious lounge and bar aboard The Golden Anchor"
+                         loading="lazy">
+
+                    <figcaption hidden>Sky Lounge &amp; Bar</figcaption>
+
+                </figure>
+
+                <div class="dining-feature-content">
+
+                    <span class="section-label">
+                        RELAX &amp; UNWIND
+                    </span>
+
+                    <h2>Sky Lounge &amp; Bar</h2>
+
+                    <p>
+                        Relax in an elegant atmosphere while enjoying
+                        breathtaking ocean views and refreshing beverages.
+                    </p>
+
+                    <p>
+                        Whether celebrating a special occasion
+                        or enjoying a peaceful evening at sea,
+                        our lounge offers the perfect setting.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DINING CALL TO ACTION ================= -->
+
+        <section class="dining-cta">
+
+            <div class="container">
+
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+
+                <h2>A Taste of Luxury Awaits</h2>
+
+                <p>
+                    Discover extraordinary flavors, elegant surroundings,
+                    and unforgettable moments aboard
+                    The Golden Anchor Cruise Line.
+                </p>
+
+                <a href="contact.html#booking" class="primary-button">
+                    Book Your Cruise
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DINING LIGHTBOX ================= -->
+
+        <div class="dining-lightbox"
+             id="diningLightbox"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Dining photograph viewer"
+             aria-hidden="true">
+
+            <button class="dining-lightbox-close"
+                    id="diningLightboxClose"
+                    type="button"
+                    aria-label="Close photograph viewer">
+
+                &times;
+
+            </button>
+
+            <button class="dining-lightbox-prev"
+                    id="diningLightboxPrev"
+                    type="button"
+                    aria-label="Previous photograph">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+            <div class="dining-lightbox-content">
+
+                <img id="diningLightboxImage"
+                     src=""
+                     alt="">
+
+                <p class="dining-lightbox-caption"
+                   id="diningLightboxCaption"></p>
+
+            </div>
+
+            <button class="dining-lightbox-next"
+                    id="diningLightboxNext"
+                    type="button"
+                    aria-label="Next photograph">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>Sail in Luxury. Create Memories Forever.</p>
+
+                <p>
+                    Experience extraordinary destinations,
+                    exceptional service, and unforgettable
+                    moments at sea.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= MAIN JAVASCRIPT ================= -->
+
+    <script src="app.js"></script>
+
+
+    <!-- ================= DINING INTERACTIONS ================= -->
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* ---------- HAMBURGER MENU FALLBACK ---------- */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        // app.js handles the existing hamburger navigation.
+
+
+        /* ---------- DINING LIGHTBOX ---------- */
+
+        const photos = Array.from(
+            document.querySelectorAll(".dining-photo")
+        );
+
+        const lightbox = document.getElementById("diningLightbox");
+        const lightboxImage = document.getElementById("diningLightboxImage");
+        const lightboxCaption = document.getElementById("diningLightboxCaption");
+
+        const closeButton = document.getElementById("diningLightboxClose");
+        const prevButton = document.getElementById("diningLightboxPrev");
+        const nextButton = document.getElementById("diningLightboxNext");
+
+        let currentIndex = 0;
+        let previousFocus = null;
+
+        if (
+            !photos.length ||
+            !lightbox ||
+            !lightboxImage ||
+            !lightboxCaption ||
+            !closeButton ||
+            !prevButton ||
+            !nextButton
+        ) {
+            console.error("Dining lightbox elements are missing.");
+            return;
+        }
+
+        function showPhoto(index) {
+
+            currentIndex = (index + photos.length) % photos.length;
+
+            const photo = photos[currentIndex];
+            const image = photo.querySelector("img");
+            const caption = photo.querySelector("figcaption");
+
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = caption
+                ? caption.textContent.trim()
+                : image.alt;
+        }
+
+        function openLightbox(index) {
+
+            previousFocus = document.activeElement;
+
+            showPhoto(index);
+
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+
+            closeButton.focus();
+        }
+
+        function closeLightbox() {
+
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+
+            document.body.style.overflow = "";
+
+            lightboxImage.removeAttribute("src");
+
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+        }
+
+        photos.forEach(function (photo, index) {
+
+            photo.addEventListener("click", function () {
+                openLightbox(index);
+            });
+
+            photo.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openLightbox(index);
+                }
+
+            });
+
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+
+        prevButton.addEventListener("click", function () {
+            showPhoto(currentIndex - 1);
+        });
+
+        nextButton.addEventListener("click", function () {
+            showPhoto(currentIndex + 1);
+        });
+
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (!lightbox.classList.contains("open")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+
+            if (event.key === "ArrowLeft") {
+                showPhoto(currentIndex - 1);
+            }
+
+            if (event.key === "ArrowRight") {
+                showPhoto(currentIndex + 1);
+            }
+
+            if (event.key === "Tab") {
+
+                const buttons = [
+                    closeButton,
+                    prevButton,
+                    nextButton
+                ];
+
+                const current = buttons.indexOf(document.activeElement);
+
+                if (event.shiftKey && current <= 0) {
+                    event.preventDefault();
+                    nextButton.focus();
+                } else if (!event.shiftKey && current === 2) {
+                    event.preventDefault();
+                    closeButton.focus();
+                }
+
+            }
+
+        });
+
+    });
+    </script>
+
+</body>
+</html>

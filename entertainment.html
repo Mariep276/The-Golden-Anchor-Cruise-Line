@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover unforgettable entertainment aboard The Golden Anchor Cruise Line.">
+
+    <title>Entertainment | The Golden Anchor Cruise Line</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="app.css">
+
+    <!-- ENTERTAINMENT PAGE STYLING -->
+    <style>
+
+        .entertainment-page {
+            background: #fffaf2;
+        }
+
+        .entertainment-page * {
+            box-sizing: border-box;
+        }
+
+        .entertainment-banner {
+            margin: 0;
+            padding: 0;
+            line-height: 0;
+        }
+
+        .entertainment-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .entertainment-intro {
+            text-align: center;
+            padding: 38px 20px 25px;
+        }
+
+        .entertainment-intro h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            color: #650b22;
+            margin: 0 0 12px;
+        }
+
+        .entertainment-intro p {
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .entertainment-container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .entertainment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
+            padding: 20px 0 45px;
+        }
+
+        .entertainment-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+            border: 1px solid #eadbc4;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .entertainment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+        }
+
+        .entertainment-photo {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+
+        .entertainment-photo img {
+            display: block;
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .entertainment-photo:hover img {
+            transform: scale(1.04);
+        }
+
+        .entertainment-photo:focus-visible {
+            outline: 3px solid #d4af70;
+            outline-offset: -3px;
+        }
+
+        .entertainment-card-content {
+            padding: 20px 22px 24px;
+            text-align: center;
+        }
+
+        .entertainment-card-content h2 {
+            font-family: "Playfair Display", serif;
+            color: #650b22;
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+        }
+
+        .entertainment-card-content p {
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #555;
+            margin: 0;
+        }
+
+        .entertainment-cta {
+            text-align: center;
+            background: linear-gradient(135deg, #52091c, #960e32);
+            color: white;
+            padding: 42px 20px;
+        }
+
+        .entertainment-cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 2rem;
+            color: #f4d59a;
+            margin: 0 0 12px;
+        }
+
+        .entertainment-cta p {
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 22px;
+        }
+
+        .entertainment-cta a {
+            display: inline-block;
+            background: #d4af70;
+            color: #3d0715;
+            padding: 13px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 700;
+        }
+
+        .entertainment-cta a:hover {
+            background: #f2d6a5;
+        }
+
+        /* LIGHTBOX */
+
+        .entertainment-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.94);
+            padding: 65px 50px;
+        }
+
+        .entertainment-lightbox.open {
+            display: flex;
+        }
+
+        .entertainment-lightbox img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .entertainment-lightbox-caption {
+            color: white;
+            font-family: "Montserrat", sans-serif;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        .entertainment-lightbox button {
+            position: absolute;
+            border: none;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 24px;
+        }
+
+        .entertainment-lightbox button:hover {
+            background: #a51b40;
+        }
+
+        .entertainment-lightbox-close {
+            top: 18px;
+            right: 22px;
+        }
+
+        .entertainment-lightbox-prev {
+            left: 12px;
+            top: 50%;
+        }
+
+        .entertainment-lightbox-next {
+            right: 12px;
+            top: 50%;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .entertainment-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .entertainment-photo img {
+                height: 240px;
+            }
+
+            .entertainment-intro {
+                padding: 28px 16px 15px;
+            }
+
+            .entertainment-cta {
+                padding: 35px 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line"
+                     class="site-logo">
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="dining.html">Dining</a></li>
+
+                    <li>
+                        <a href="entertainment.html"
+                           class="active"
+                           aria-current="page">
+                            Entertainment
+                        </a>
+                    </li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a href="contact.html#booking"
+                           class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="entertainment-page">
+
+        <!-- ENTERTAINMENT BANNER -->
+
+        <section class="entertainment-banner">
+
+            <img src="images/entertainment-banner.png"
+                 alt="Entertainment aboard The Golden Anchor Cruise Line">
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="entertainment-intro">
+
+            <h1>Unforgettable Entertainment at Sea</h1>
+
+            <p>
+                From spectacular evenings of music and dancing
+                to movies, laughter, and unforgettable performances,
+                The Golden Anchor Cruise Line brings excitement,
+                elegance, and extraordinary entertainment
+                to every moment of your voyage.
+            </p>
+
+        </section>
+
+
+        <!-- ENTERTAINMENT EXPERIENCES -->
+
+        <section class="entertainment-container">
+
+            <div class="entertainment-grid">
+
+
+                <!-- NIGHTCLUB -->
+
+                <article class="entertainment-card">
+
+                    <button class="entertainment-photo"
+                            type="button"
+                            aria-label="Enlarge nightclub photograph">
+
+                        <img src="images/the-anchor-night-club.png"
+                             alt="Luxurious Golden Anchor nightclub"
+                             loading="lazy">
+
+                    </button>
+
+                    <div class="entertainment-card-content">
+
+                        <h2>Nightclub &amp; Dancing</h2>
+
+                        <p>
+                            Dance the night away in our glamorous
+                            nightclub, featuring spectacular lighting,
+                            exciting music, and an unforgettable
+                            atmosphere at sea.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- MOVIE ROOM -->
+
+                <article class="entertainment-card">
+
+                    <button class="entertainment-photo"
+                            type="button"
+                            aria-label="Enlarge movie room photograph">
+
+                        <img src="images/anchor-movie-room.png"
+                             alt="Elegant movie theater aboard The Golden Anchor"
+                             loading="lazy">
+
+                    </button>
+
+                    <div class="entertainment-card-content">
+
+                        <h2>Movie Room</h2>
+
+                        <p>
+                            Enjoy your favorite films in our
+                            luxurious onboard cinema, where
+                            comfortable seating and a spectacular
+                            screen create the perfect movie night.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STAND-UP COMEDY -->
+
+                <article class="entertainment-card">
+
+                    <button class="entertainment-photo"
+                            type="button"
+                            aria-label="Enlarge comedy room photograph">
+
+                        <img src="images/anchor-stand-up-comedy-room.png"
+                             alt="Stand-up comedy theater aboard The Golden Anchor"
+                             loading="lazy">
+
+                    </button>
+
+                    <div class="entertainment-card-content">
+
+                        <h2>Stand-Up Comedy</h2>
+
+                        <p>
+                            Share an evening of laughter with
+                            talented comedians in our intimate
+                            comedy theater, where every performance
+                            promises wonderful memories.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- KARAOKE -->
+
+                <article class="entertainment-card">
+
+                    <button class="entertainment-photo"
+                            type="button"
+                            aria-label="Enlarge karaoke room photograph">
+
+                        <img src="images/anchor-karaoke-room.png"
+                             alt="Woman singing in the luxurious Golden Anchor karaoke room"
+                             loading="lazy">
+
+                    </button>
+
+                    <div class="entertainment-card-content">
+
+                        <h2>Karaoke Room</h2>
+
+                        <p>
+                            Take the microphone and become
+                            the star of the evening!
+                            Sing along to your favorite songs
+                            in our beautifully designed karaoke
+                            lounge, complete with professional
+                            sound equipment and a large lyric screen.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="entertainment-cta">
+
+            <h2>Let the Entertainment Begin!</h2>
+
+            <p>
+                Incredible performances, unforgettable evenings,
+                and magical moments await you aboard
+                The Golden Anchor Cruise Line.
+            </p>
+
+            <a href="contact.html#booking">
+                Book Your Cruise
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>Sail in Luxury. Create Memories Forever.</p>
+
+                <p>
+                    Discover extraordinary destinations,
+                    exceptional hospitality, and unforgettable
+                    adventures at sea.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="entertainment-lightbox"
+         id="entertainmentLightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Entertainment photo viewer"
+         aria-hidden="true">
+
+        <button class="entertainment-lightbox-close"
+                id="entertainmentClose"
+                type="button"
+                aria-label="Close photograph">
+            &times;
+        </button>
+
+        <button class="entertainment-lightbox-prev"
+                id="entertainmentPrev"
+                type="button"
+                aria-label="Previous photograph">
+            &#10094;
+        </button>
+
+        <img id="entertainmentLightboxImage"
+             alt="">
+
+        <p class="entertainment-lightbox-caption"
+           id="entertainmentCaption"></p>
+
+        <button class="entertainment-lightbox-next"
+                id="entertainmentNext"
+                type="button"
+                aria-label="Next photograph">
+            &#10095;
+        </button>
+
+    </div>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="app.js"></script>
+
+    <!-- ENTERTAINMENT INTERACTIONS -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* HAMBURGER MENU */
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    const isOpen =
+                        menuToggle.getAttribute("aria-expanded") === "true";
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(!isOpen)
+                    );
+
+                    navLinks.classList.toggle("active", !isOpen);
+
+                });
+
+            }
+
+
+            /* LIGHTBOX */
+
+            const photos = Array.from(
+                document.querySelectorAll(".entertainment-photo")
+            );
+
+            const lightbox =
+                document.getElementById("entertainmentLightbox");
+
+            const lightboxImage =
+                document.getElementById("entertainmentLightboxImage");
+
+            const caption =
+                document.getElementById("entertainmentCaption");
+
+            const closeButton =
+                document.getElementById("entertainmentClose");
+
+            const prevButton =
+                document.getElementById("entertainmentPrev");
+
+            const nextButton =
+                document.getElementById("entertainmentNext");
+
+            let currentIndex = 0;
+            let previousFocus = null;
+
+            function showPhoto(index) {
+
+                currentIndex =
+                    (index + photos.length) % photos.length;
+
+                const image =
+                    photos[currentIndex].querySelector("img");
+
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+
+                caption.textContent = image.alt;
+
+            }
+
+            function openLightbox(index) {
+
+                previousFocus = document.activeElement;
+
+                showPhoto(index);
+
+                lightbox.classList.add("open");
+
+                lightbox.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+                closeButton.focus();
+
+            }
+
+            function closeLightbox() {
+
+                lightbox.classList.remove("open");
+
+                lightbox.setAttribute("aria-hidden", "true");
+
+                document.body.style.overflow = "";
+
+                lightboxImage.removeAttribute("src");
+
+                if (previousFocus) {
+                    previousFocus.focus();
+                }
+
+            }
+
+            photos.forEach(function (photo, index) {
+
+                photo.addEventListener("click", function () {
+                    openLightbox(index);
+                });
+
+            });
+
+            closeButton.addEventListener("click", closeLightbox);
+
+            prevButton.addEventListener("click", function () {
+                showPhoto(currentIndex - 1);
+            });
+
+            nextButton.addEventListener("click", function () {
+                showPhoto(currentIndex + 1);
+            });
+
+            lightbox.addEventListener("click", function (event) {
+
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (!lightbox.classList.contains("open")) {
+                    return;
+                }
+
+                if (event.key === "Escape") {
+                    closeLightbox();
+                }
+
+                if (event.key === "ArrowLeft") {
+                    showPhoto(currentIndex - 1);
+                }
+
+                if (event.key === "ArrowRight") {
+                    showPhoto(currentIndex + 1);
+                }
+
+                if (event.key === "Tab") {
+
+                    const buttons = [
+                        closeButton,
+                        prevButton,
+                        nextButton
+                    ];
+
+                    const current =
+                        buttons.indexOf(document.activeElement);
+
+                    if (event.shiftKey && current <= 0) {
+                        event.preventDefault();
+                        nextButton.focus();
+                    } else if (!event.shiftKey && current === 2) {
+                        event.preventDefault();
+                        closeButton.focus();
+                    }
+
+                }
+
+            });
+
+
+            /* COPYRIGHT YEAR */
+
+            const year =
+                document.getElementById("currentYear");
+
+            if (year) {
+                year.textContent = new Date().getFullYear();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

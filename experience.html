@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore luxury onboard experiences, golf and tennis simulators, and casino entertainment aboard The Golden Anchor Cruise Line.">
+
+    <title>Our Experience | The Golden Anchor Cruise Line</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        /* EXPERIENCE PAGE */
+
+        .experience-page {
+            background: #fffaf2;
+            color: #4b2430;
+        }
+
+        .experience-banner {
+            width: 100%;
+            line-height: 0;
+        }
+
+        .experience-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .experience-intro {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .experience-container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .experience-intro h1 {
+            font-family: "Playfair Display", serif;
+            color: #740d28;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin: 0 0 15px;
+        }
+
+        .experience-intro p {
+            font-family: "Montserrat", sans-serif;
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .experience-section {
+            padding: 30px 0 65px;
+        }
+
+        .experience-section.alternate {
+            background: #fff3e5;
+        }
+
+        .experience-section h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            color: #740d28;
+            text-align: center;
+            margin: 0 0 15px;
+        }
+
+        .experience-section p {
+            font-family: "Montserrat", sans-serif;
+            color: #555;
+            line-height: 1.9;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+
+        .experience-photo {
+            display: block;
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0;
+            border: 1px solid #e2c58e;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+            cursor: zoom-in;
+            text-align: center;
+        }
+
+        .experience-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .experience-photo:hover img {
+            transform: scale(1.02);
+        }
+
+        .experience-photo figcaption {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            color: #740d28;
+            padding: 17px;
+            font-size: 1.1rem;
+        }
+
+        /* EXPERIENCE LIGHTBOX */
+
+        .experience-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.94);
+            align-items: center;
+            justify-content: center;
+            padding: 65px 60px;
+        }
+
+        .experience-lightbox.open {
+            display: flex;
+        }
+
+        .experience-lightbox-content {
+            text-align: center;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .experience-lightbox img {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        .experience-lightbox-caption {
+            color: #f1d49a;
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            margin-top: 18px;
+        }
+
+        .experience-lightbox button {
+            position: absolute;
+            border: none;
+            background: rgba(116, 13, 40, 0.85);
+            color: #fff;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 1.7rem;
+            padding: 10px 15px;
+        }
+
+        .experience-lightbox button:hover,
+        .experience-lightbox button:focus-visible {
+            background: #c79b55;
+            color: #111;
+        }
+
+        .experience-lightbox-close {
+            top: 20px;
+            right: 25px;
+        }
+
+        .experience-lightbox-prev {
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .experience-lightbox-next {
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @media (max-width: 600px) {
+            .experience-intro {
+                padding-top: 35px;
+            }
+
+            .experience-section {
+                padding: 25px 0 45px;
+            }
+
+            .experience-lightbox {
+                padding: 70px 42px;
+            }
+
+            .experience-lightbox button {
+                font-size: 1.2rem;
+                padding: 8px 10px;
+            }
+
+            .experience-lightbox-prev {
+                left: 4px;
+            }
+
+            .experience-lightbox-next {
+                right: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="brand"
+               aria-label="The Golden Anchor Cruise Line Home">
+                <img src="images/logo.png"
+                     alt="The Golden Anchor Cruise Line Logo"
+                     class="site-logo">
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul class="nav-links" id="navLinks">
+
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+
+                    <li>
+                        <a href="experience.html"
+                           class="active"
+                           aria-current="page">
+                            Onboard Experience
+                        </a>
+                    </li>
+
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a href="contact.html#booking"
+                           class="book-button">
+                            Book Now
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="experience-page">
+
+        <!-- EXPERIENCE BANNER -->
+
+        <section class="experience-banner"
+                 aria-label="Our Experience banner">
+
+            <img src="images/anchor-experience-banner.png"
+                 alt="Our Experience aboard The Golden Anchor Cruise Line">
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="experience-intro">
+            <div class="experience-container">
+
+                <h1>Experience Luxury Beyond the Horizon</h1>
+
+                <p>
+                    At The Golden Anchor Cruise Line, every voyage
+                    offers extraordinary opportunities for relaxation,
+                    recreation, and unforgettable entertainment.
+                    Discover exceptional onboard activities designed
+                    to make every moment at sea memorable.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- GOLF SIMULATOR -->
+
+        <section class="experience-section">
+
+            <div class="experience-container">
+
+                <h2>Our Luxury Golf Simulator</h2>
+
+                <p>
+                    Perfect your swing while sailing across the ocean.
+                    Our sophisticated indoor golf simulator combines
+                    advanced technology with elegant surroundings,
+                    allowing guests to enjoy their favorite sport
+                    throughout their journey.
+                </p>
+
+                <figure class="experience-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge golf simulator photograph">
+
+                    <img src="images/anchor-golf-simulator-area.png"
+                         alt="Luxury golf simulator aboard The Golden Anchor Cruise Line"
+                         loading="lazy">
+
+                    <figcaption>
+                        The Golden Anchor Golf Simulator
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- LEISURE ACTIVITIES -->
+
+        <section class="experience-section alternate">
+
+            <div class="experience-container">
+
+                <h2>Leisure, Sports &amp; Entertainment</h2>
+
+                <p>
+                    Enjoy an exciting collection of onboard activities
+                    in our beautifully designed recreation areas.
+                    Challenge yourself in the golf simulator,
+                    experience interactive tennis, or discover
+                    the vibrant atmosphere of our elegant casino.
+                </p>
+
+                <figure class="experience-photo"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Enlarge leisure activities photograph">
+
+                    <img src="images/anchor-leisure-activities-area.png"
+                         alt="Golf simulator, tennis simulator, and casino aboard The Golden Anchor"
+                         loading="lazy">
+
+                    <figcaption>
+                        Golf Simulator • Tennis Simulator • Casino
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+                <h3>The Golden Anchor Cruise Line</h3>
+
+                <p>Sail in Luxury. Create Memories Forever.</p>
+
+                <p>
+                    Experience extraordinary destinations,
+                    exceptional service, and unforgettable
+                    moments at sea.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="experience.html">Onboard Experience</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#booking">Book Your Cruise</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+
+                <p>
+                    Follow our journey and discover
+                    the world of luxury cruising.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                The Golden Anchor Cruise Line.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+    <!-- EXPERIENCE LIGHTBOX -->
+
+    <div class="experience-lightbox"
+         id="experienceLightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Experience photo viewer"
+         aria-hidden="true">
+
+        <button class="experience-lightbox-close"
+                id="experienceLightboxClose"
+                type="button"
+                aria-label="Close photograph">
+            &times;
+        </button>
+
+        <button class="experience-lightbox-prev"
+                id="experienceLightboxPrev"
+                type="button"
+                aria-label="Previous photograph">
+            &#10094;
+        </button>
+
+        <div class="experience-lightbox-content">
+
+            <img id="experienceLightboxImage"
+                 alt="">
+
+            <p class="experience-lightbox-caption"
+               id="experienceLightboxCaption"></p>
+
+        </div>
+
+        <button class="experience-lightbox-next"
+                id="experienceLightboxNext"
+                type="button"
+                aria-label="Next photograph">
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- EXISTING WEBSITE JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+    <!-- EXPERIENCE LIGHTBOX JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const photos = Array.from(
+                document.querySelectorAll(".experience-photo")
+            );
+
+            const lightbox =
+                document.getElementById("experienceLightbox");
+
+            const lightboxImage =
+                document.getElementById("experienceLightboxImage");
+
+            const lightboxCaption =
+                document.getElementById("experienceLightboxCaption");
+
+            const closeButton =
+                document.getElementById("experienceLightboxClose");
+
+            const prevButton =
+                document.getElementById("experienceLightboxPrev");
+
+            const nextButton =
+                document.getElementById("experienceLightboxNext");
+
+            let currentIndex = 0;
+            let previousFocus = null;
+
+            function showPhoto(index) {
+
+                currentIndex =
+                    (index + photos.length) % photos.length;
+
+                const photo = photos[currentIndex];
+                const image = photo.querySelector("img");
+                const caption = photo.querySelector("figcaption");
+
+                if (!image) return;
+
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+
+                lightboxCaption.textContent = caption
+                    ? caption.textContent.trim()
+                    : image.alt;
+            }
+
+            function openLightbox(index) {
+
+                previousFocus = document.activeElement;
+
+                showPhoto(index);
+
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+                closeButton.focus();
+            }
+
+            function closeLightbox() {
+
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+
+                document.body.style.overflow = "";
+
+                lightboxImage.removeAttribute("src");
+
+                if (previousFocus) {
+                    previousFocus.focus();
+                }
+            }
+
+            photos.forEach(function (photo, index) {
+
+                photo.addEventListener("click", function () {
+                    openLightbox(index);
+                });
+
+                photo.addEventListener("keydown", function (event) {
+
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+                        event.preventDefault();
+                        openLightbox(index);
+                    }
+
+                });
+
+            });
+
+            closeButton.addEventListener(
+                "click",
+                closeLightbox
+            );
+
+            prevButton.addEventListener("click", function () {
+                showPhoto(currentIndex - 1);
+            });
+
+            nextButton.addEventListener("click", function () {
+                showPhoto(currentIndex + 1);
+            });
+
+            lightbox.addEventListener("click", function (event) {
+
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (!lightbox.classList.contains("open")) {
+                    return;
+                }
+
+                if (event.key === "Escape") {
+                    closeLightbox();
+                }
+
+                if (event.key === "ArrowLeft") {
+                    showPhoto(currentIndex - 1);
+                }
+
+                if (event.key === "ArrowRight") {
+                    showPhoto(currentIndex + 1);
+                }
+
+                if (event.key === "Tab") {
+
+                    const buttons = [
+                        closeButton,
+                        prevButton,
+                        nextButton
+                    ];
+
+                    const current =
+                        buttons.indexOf(document.activeElement);
+
+                    if (event.shiftKey && current <= 0) {
+                        event.preventDefault();
+                        nextButton.focus();
+                    } else if (
+                        !event.shiftKey &&
+                        current === buttons.length - 1
+                    ) {
+                        event.preventDefault();
+                        closeButton.focus();
+                    }
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
