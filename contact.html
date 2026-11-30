@@ -464,7 +464,10 @@
                     you begin your Golden Anchor journey.
                 </p>
 
-                <form class="contact-form" id="cruiseContactForm">
+            <form class="contact-form"
+      id="cruiseContactForm"
+      action="https://formspree.io/f/xzerqnkz"
+      method="POST">
 
                     <div class="contact-form-row">
 
@@ -487,7 +490,7 @@
 
                             <input type="email"
                                    id="guestEmail"
-                                   name="guestEmail"
+                                   name="email"
                                    placeholder="Enter your email address"
                                    autocomplete="email"
                                    required>
@@ -568,11 +571,10 @@
                     </button>
 
                     <p class="contact-form-note">
-                        This is a demonstration contact form.
-                        Messages are not sent until a form
-                        delivery service is connected.
-                    </p>
-
+                    This website is a portfolio project.
+                    Messages are delivered to the website developer.
+                    Please do not include sensitive personal information.
+                </p>
                 </form>
 
             </div>
@@ -705,19 +707,6 @@
     <!-- MAIN JAVASCRIPT -->
     <script src="app.js"></script>
 
-    <!-- DEMONSTRATION FORM BEHAVIOR -->
-    <script>
-        const cruiseContactForm = document.getElementById("cruiseContactForm");
-
-        cruiseContactForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            alert(
-                "Thank you for your interest in The Golden Anchor Cruise Line! " +
-                "This is a demonstration form, so your message has not been sent."
-            );
-        });
-    </script>
-
+ 
 </body>
-</html>r
+</html>
